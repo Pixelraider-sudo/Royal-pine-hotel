@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans text-pine-950 bg-cream-50;
+    font-feature-settings: "kern" 1, "liga" 1;
+  }
+  h1, h2, h3, h4 {
+    @apply font-serif;
+  }
+}
+
+@layer components {
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-serif font-semibold text-pine-900 leading-tight;
+  }
+  .section-subtitle {
+    @apply text-base md:text-lg text-earth-500 font-sans font-light leading-relaxed;
+  }
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-pine-600 text-white px-6 py-3 rounded-full font-medium text-sm tracking-wide hover:bg-pine-700 transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5;
+  }
+  .btn-outline {
+    @apply inline-flex items-center gap-2 border border-pine-600 text-pine-700 px-6 py-3 rounded-full font-medium text-sm tracking-wide hover:bg-pine-600 hover:text-white transition-all duration-300;
+  }
+  .btn-gold {
+    @apply inline-flex items-center gap-2 bg-gold-500 text-white px-6 py-3 rounded-full font-medium text-sm tracking-wide hover:bg-gold-600 transition-all duration-300 hover:shadow-lg hover:-translate-y-0.5;
+  }
+  .card-glass {
+    @apply bg-white/80 backdrop-blur-sm border border-white/60 rounded-2xl shadow-lg;
+  }
+  .leaf-divider::before {
+    content: '✦';
+    @apply text-gold-500 mx-3 text-sm;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-pine-700 to-pine-500 bg-clip-text text-transparent;
+  }
+  .text-gradient-gold {
+    @apply bg-gradient-to-r from-gold-600 to-gold-400 bg-clip-text text-transparent;
+  }
+  .bg-hero {
+    background: linear-gradient(135deg, #062218 0%, #0b3d28 50%, #0e4a30 100%);
+  }
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Loading screen */
+.loader-bar {
+  animation: loader 2.5s ease-in-out forwards;
+}
+@keyframes loader {
+  0% { width: 0%; }
+  100% { width: 100%; }
+}
+
+/* Swiper overrides */
+.swiper-pagination-bullet-active {
+  background: #14754a !important;
+}
+.swiper-button-next, .swiper-button-prev {
+  color: #14754a !important;
+}
